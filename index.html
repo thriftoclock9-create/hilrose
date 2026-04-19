@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hilrose</title>
+<meta name="theme-color" content="#4A7A5A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hilrose">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Hilrose%22%2C%22short_name%22%3A%22Hilrose%22%2C%22description%22%3A%22Your%20daily%20habit%20%26%20growth%20tracker%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FDFCFA%22%2C%22theme_color%22%3A%22%234A7A5A%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2740%27%2520fill%3D%27%25234A7A5A%27%2F%253E%253Ctext%2520x%3D%2796%27%2520y%3D%27130%27%2520font-size%3D%27110%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Georgia%2Cserif%27%2520fill%3D%27%2523FAF8F4%27%253EH%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20512%20512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27100%27%2520fill%3D%27%25234A7A5A%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27350%27%2520font-size%3D%27300%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Georgia%2Cserif%27%2520fill%3D%27%2523FAF8F4%27%253EH%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<!-- Apple touch icon (inline SVG as data URI) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%234A7A5A'/%3E%3Ctext x='90' y='125' font-size='105' text-anchor='middle' font-family='Georgia,serif' fill='%23FAF8F4'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+  /* ===== DESIGN TOKENS ===== */
+  :root {
+    --sage: #22C55E;
+    --sage-light: #86EFAC;
+    --sage-dark: #16A34A;
+    --sage-bg: #DCFCE7;
+    --cream: #FAFFF5;
+    --warm-white: #FFFFFF;
+    --gray-50: #F0FDF4;
+    --gray-100: #E8F5E9;
+    --gray-200: #D1FAE5;
+    --gray-300: #A7F3D0;
+    --gray-400: #6EE7B7;
+    --gray-500: #64748B;
+    --gray-700: #334155;
+    --gray-900: #0F172A;
+    --amber: #F59E0B;
+    --amber-bg: #FEF3C7;
+    --rose: #F43F5E;
+    --rose-bg: #FFE4E6;
+    --sky: #3B82F6;
+    --sky-bg: #DBEAFE;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --border: rgba(0,0,0,0.08);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    --nav-h: 72px;
+    --top-h: 56px;
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-body);
+    background: var(--gray-50);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== TOP BAR ===== */
+  #top-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--top-h);
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: #16A34A;
+    letter-spacing: -0.3px;
+  }
+  .streak-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--amber-bg);
+    border: 1px solid rgba(212,145,74,0.2);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--amber);
+  }
+  .streak-icon { font-size: 14px; }
+
+  /* ===== NAV ===== */
+  #nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .nav-tab {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 4px; padding-top: 8px;
+    cursor: pointer; border: none; background: none;
+    color: var(--gray-300); font-size: 10px;
+    font-family: var(--font-body);
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-tab.active { color: var(--sage-dark); }
+  .nav-icon {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-tab.active .nav-icon-bg {
+    background: var(--sage-bg);
+    border-radius: 12px;
+    padding: 4px 14px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  #content {
+    padding-top: calc(var(--top-h) + 16px);
+    padding-bottom: calc(var(--nav-h) + 16px);
+    padding-left: 16px; padding-right: 16px;
+    min-height: 100vh;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; animation: fadeIn 0.2s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--warm-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--text-muted);
+  }
+  .card-label {
+    font-size: 16px; font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  /* ===== DATE HEADER ===== */
+  .date-header {
+    margin-bottom: 16px;
+  }
+  .date-header h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .date-header p {
+    font-size: 13px; color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* ===== MOTIVATION BANNER ===== */
+  .motivation-banner {
+    background: linear-gradient(135deg, #22C55E 0%, #16A34A 50%, #15803D 100%);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    color: white;
+  }
+  .motivation-banner p { font-size: 14px; line-height: 1.5; opacity: 0.9; }
+  .motivation-banner strong { font-weight: 500; opacity: 1; }
+
+  /* ===== CATEGORY SECTION ===== */
+  .category-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .category-title-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .category-label {
+    font-size: 15px; font-weight: 500;
+    color: var(--text-primary);
+  }
+  .category-chevron {
+    font-size: 12px; color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+  .category-chevron.open { transform: rotate(180deg); }
+  .category-body { overflow: hidden; }
+  .category-body.collapsed { display: none; }
+
+  /* ===== CHECKLIST ITEM ===== */
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--gray-200);
+    background: white;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-box.checked {
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    border-color: #16A34A;
+  }
+  .check-box.checked::after {
+    content: '';
+    width: 6px; height: 10px;
+    border: 2px solid white;
+    border-top: none; border-left: none;
+    transform: rotate(45deg) translateY(-1px);
+    display: block;
+  }
+  .check-label {
+    font-size: 15px; color: var(--text-primary);
+    flex: 1; line-height: 1.3;
+  }
+  .check-label.done {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--gray-300);
+  }
+  .check-mins {
+    font-size: 12px; color: var(--text-muted);
+    background: var(--gray-50);
+    border-radius: 8px;
+    padding: 3px 7px;
+  }
+
+  /* ===== MINUTES INPUT ===== */
+  .mins-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0 10px 32px;
+  }
+  .mins-row input[type="number"] {
+    width: 70px; padding: 5px 8px;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 13px; color: var(--text-primary);
+    background: white;
+    -moz-appearance: textfield;
+  }
+  .mins-row input::-webkit-outer-spin-button,
+  .mins-row input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .mins-row label { font-size: 12px; color: var(--text-muted); }
+
+  /* ===== NOTES ===== */
+  .notes-row {
+    padding: 0 0 10px 32px;
+  }
+  .notes-row textarea {
+    width: 100%; padding: 8px 10px;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 13px; color: var(--text-primary);
+    background: var(--gray-50);
+    resize: none;
+    font-family: var(--font-body);
+    line-height: 1.5;
+    min-height: 52px;
+  }
+  .notes-row textarea:focus {
+    outline: none; border-color: var(--sage);
+    background: white;
+  }
+
+  /* ===== QUEUE BADGE ===== */
+  .queue-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 8px; border-radius: 20px;
+    margin-left: 6px;
+  }
+  .queue-active {
+    background: var(--sage-bg); color: var(--sage-dark);
+    border: 1px solid rgba(74,122,90,0.2);
+  }
+  .queue-locked {
+    background: var(--gray-100); color: var(--gray-400);
+    border: 1px solid var(--border);
+  }
+  .queue-done {
+    background: var(--amber-bg); color: var(--amber);
+    border: 1px solid rgba(212,145,74,0.2);
+  }
+
+  /* ===== ESTABLISH BUTTON ===== */
+  .establish-btn {
+    width: 100%; margin-top: 12px;
+    padding: 12px;
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    color: white;
+    border: none; border-radius: var(--radius-md);
+    font-size: 14px; font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .establish-btn:active { opacity: 0.85; transform: scale(0.99); }
+  .establish-btn.secondary {
+    background: var(--gray-100);
+    color: var(--text-secondary);
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .prog-bar-wrap {
+    background: var(--gray-100);
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+    margin: 6px 0;
+  }
+  .prog-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #22C55E, #16A34A);
+    transition: width 0.6s ease;
+  }
+  .prog-bar-fill.amber { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+  .prog-bar-fill.rose { background: linear-gradient(90deg, #FB7185, #F43F5E); }
+  .prog-bar-fill.sky { background: linear-gradient(90deg, #60A5FA, #3B82F6); }
+
+  /* ===== STAT ROW ===== */
+  .stat-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { font-size: 14px; color: var(--text-secondary); }
+  .stat-val { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+
+  /* ===== WEEK GRID ===== */
+  .week-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px; margin: 12px 0;
+  }
+  .day-dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .day-letter { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+  .day-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--text-muted);
+  }
+  .day-dot.active {
+    background: var(--sage);
+    color: white;
+  }
+  .day-dot.today {
+    border: 2px solid var(--sage-dark);
+  }
+  .day-dot.partial {
+    background: var(--sage-light);
+    color: var(--sage-dark);
+  }
+
+  /* ===== SKILL LEVEL ===== */
+  .skill-level-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .skill-level-row:last-child { border-bottom: none; }
+  .level-label { font-size: 14px; color: var(--text-secondary); }
+  .level-badge {
+    font-size: 12px; font-weight: 500;
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .level-beginner { background: var(--amber-bg); color: var(--amber); }
+  .level-intermediate { background: var(--sky-bg); color: var(--sky); }
+  .level-advanced { background: var(--sage-bg); color: var(--sage-dark); }
+  .level-established { background: var(--gray-100); color: var(--gray-500); }
+
+  /* ===== MILESTONE ===== */
+  .milestone-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .milestone-item:last-child { border-bottom: none; }
+  .milestone-count {
+    min-width: 36px; height: 36px;
+    background: var(--sage-bg);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 500; color: var(--sage-dark);
+  }
+  .milestone-text { flex: 1; font-size: 14px; color: var(--text-secondary); }
+  .milestone-plus {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--gray-100); color: var(--gray-500);
+    border: none; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s;
+  }
+  .milestone-plus:active { background: var(--sage-bg); color: var(--sage-dark); }
+
+  /* ===== SUMMARY CARD ===== */
+  .summary-highlight {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .summary-best { background: var(--sage-bg); color: var(--sage-dark); }
+  .summary-neglect { background: var(--rose-bg); color: var(--rose); }
+
+  /* ===== REFLECTION ===== */
+  .reflection-box {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 14px; line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--gray-50);
+    resize: none;
+    margin-top: 10px;
+  }
+  .reflection-box:focus { outline: none; border-color: var(--sage); background: white; }
+
+  /* ===== ADD CUSTOM ===== */
+  .add-row {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .add-row input {
+    flex: 1; padding: 10px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px; color: var(--text-primary);
+    background: white;
+    font-family: var(--font-body);
+  }
+  .add-row input:focus { outline: none; border-color: var(--sage); }
+  .add-row button {
+    padding: 10px 16px;
+    background: var(--sage);
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body);
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin: 20px 0 8px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* ===== CONSISTENCY SCORE ===== */
+  .score-circle-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16px 0;
+  }
+  .score-circle {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: conic-gradient(#22C55E 0deg, #16A34A var(--deg, 0deg), var(--gray-100) var(--deg, 0deg));
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .score-circle::before {
+    content: '';
+    position: absolute;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: var(--warm-white);
+  }
+  .score-num {
+    position: relative; z-index: 1;
+    font-size: 22px; font-weight: 500;
+    color: var(--sage-dark);
+  }
+  .score-label {
+    margin-top: 8px;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  /* ===== REMINDER CHIP ===== */
+  .reminder-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amber-bg);
+    border: 1px solid rgba(212,145,74,0.15);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px; color: var(--amber);
+    margin: 4px 4px 4px 0;
+  }
+
+  /* ===== CREATIVE TILES ===== */
+  .creative-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 8px; margin-top: 4px;
+  }
+  .creative-tile {
+    padding: 14px 12px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--gray-100);
+    background: white;
+    cursor: pointer; text-align: center;
+    font-size: 14px; color: var(--text-secondary);
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-body);
+  }
+  .creative-tile.selected {
+    border-color: var(--sage);
+    background: var(--sage-bg);
+    color: var(--sage-dark);
+    font-weight: 500;
+  }
+  .creative-tile .tile-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+
+  /* ===== CONFIRMATION MODAL ===== */
+  #modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 300;
+    display: flex; align-items: flex-end;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  #modal-overlay.visible { opacity: 1; pointer-events: all; }
+  #modal-sheet {
+    width: 100%;
+    background: var(--warm-white);
+    border-radius: 24px 24px 0 0;
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom, 0));
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  #modal-overlay.visible #modal-sheet { transform: translateY(0); }
+  .modal-handle {
+    width: 36px; height: 4px;
+    background: var(--gray-200);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-size: 17px; font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .modal-body {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.6; text-align: center;
+    margin-bottom: 20px;
+  }
+  .modal-current {
+    background: var(--sage-bg);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    font-size: 15px; font-weight: 500; color: var(--sage-dark);
+  }
+  .modal-next {
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .modal-btn-row { display: flex; flex-direction: column; gap: 8px; }
+  .modal-confirm {
+    width: 100%; padding: 14px;
+    background: var(--sage-dark); color: white;
+    border: none; border-radius: var(--radius-md);
+    font-size: 15px; font-weight: 500;
+    font-family: var(--font-body); cursor: pointer;
+  }
+  .modal-cancel {
+    width: 100%; padding: 14px;
+    background: var(--gray-100); color: var(--text-secondary);
+    border: none; border-radius: var(--radius-md);
+    font-size: 15px; font-family: var(--font-body); cursor: pointer;
+  }
+
+  /* ===== QUEUE ACTION BUTTONS ===== */
+  .queue-action-row {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .queue-advance-btn {
+    flex: 1; padding: 12px 10px;
+    background: var(--sage-dark); color: white;
+    border: none; border-radius: var(--radius-md);
+    font-size: 14px; font-weight: 500;
+    font-family: var(--font-body); cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .queue-advance-btn:active { opacity: 0.85; transform: scale(0.99); }
+  .queue-advance-btn:disabled {
+    background: var(--gray-200); color: var(--gray-400); cursor: default;
+  }
+  .queue-undo-btn {
+    padding: 12px 14px;
+    background: var(--rose-bg);
+    color: var(--rose);
+    border: 1px solid rgba(196,122,122,0.25);
+    border-radius: var(--radius-md);
+    font-size: 13px; font-weight: 500;
+    font-family: var(--font-body); cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.15s;
+  }
+  .queue-undo-btn:disabled {
+    opacity: 0.35; cursor: default;
+  }
+
+  /* ===== HISTORY LOG ===== */
+  .history-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .history-dot.advance { background: var(--sage); }
+  .history-dot.undo { background: var(--rose); }
+  .history-content { flex: 1; }
+  .history-label { font-size: 14px; color: var(--text-primary); line-height: 1.4; }
+  .history-time { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .history-empty {
+    text-align: center; padding: 16px 0;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  /* ===== TOAST ===== */
+  #toast {
+    position: fixed; bottom: calc(var(--nav-h) + 12px);
+    left: 16px; right: 16px;
+    background: var(--gray-900);
+    color: white;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 14px;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== REMINDER BADGE ===== */
+  .uncheck-warning {
+    font-size: 12px; color: var(--rose);
+    margin-left: 4px;
+  }
+
+  /* ===== SCROLLABLE QUEUE ===== */
+  .queue-list {
+    display: flex; flex-direction: column; gap: 6px; margin-top: 10px;
+  }
+  .queue-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--gray-50);
+  }
+  .queue-row.active-row { background: var(--sage-bg); }
+  .queue-pos {
+    font-size: 12px; color: var(--text-muted);
+    min-width: 16px;
+  }
+  .queue-name {
+    flex: 1; font-size: 14px; color: var(--text-secondary);
+  }
+  .queue-row.active-row .queue-name { color: var(--sage-dark); font-weight: 500; }
+
+  /* ===== SAVE INDICATOR ===== */
+  .save-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--sage);
+    display: inline-block;
+    margin-left: 6px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .save-dot.visible { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="top-bar">
+  <span class="brand">Hilrose</span>
+  <div class="streak-pill">
+    <span class="streak-icon">🔥</span>
+    <span id="streak-count">0</span> day streak
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="content">
+  <!-- TODAY SCREEN -->
+  <div id="screen-today" class="screen active">
+    <div class="date-header">
+      <h2 id="today-heading">Today</h2>
+      <p id="today-subheading"></p>
+    </div>
+    <div id="motivation-area"></div>
+    <div id="reminders-area"></div>
+    <div id="today-categories"></div>
+  </div>
+
+  <!-- WEEK SCREEN -->
+  <div id="screen-week" class="screen">
+    <p class="section-title">This week</p>
+    <div class="card">
+      <div class="score-circle-wrap">
+        <div class="score-circle" id="score-circle">
+          <span class="score-num" id="score-num">0%</span>
+        </div>
+        <p class="score-label">Consistency score</p>
+      </div>
+      <div id="week-grid-wrap"></div>
+    </div>
+    <p class="section-title">Category breakdown</p>
+    <div class="card" id="week-breakdown"></div>
+    <p class="section-title">Summary</p>
+    <div id="week-summary"></div>
+    <p class="section-title">Weekly reflection</p>
+    <div class="card">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">How did this week feel?</p>
+      <textarea class="reflection-box" id="reflection-box" placeholder="Write your thoughts…"></textarea>
+      <button class="establish-btn secondary" style="margin-top:8px" onclick="saveReflection()">Save reflection</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS SCREEN -->
+  <div id="screen-progress" class="screen">
+    <p class="section-title">Streak & consistency</p>
+    <div class="card">
+      <div class="stat-row">
+        <span class="stat-label">Current streak</span>
+        <span class="stat-val" id="prog-streak">0 days</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Longest streak</span>
+        <span class="stat-val" id="prog-best">0 days</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Total active days</span>
+        <span class="stat-val" id="prog-total">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Overall consistency</span>
+        <span class="stat-val" id="prog-consistency">0%</span>
+      </div>
+    </div>
+    <p class="section-title">Milestones</p>
+    <div class="card" id="milestones-card"></div>
+    <p class="section-title">Add custom milestone</p>
+    <div class="card">
+      <div class="add-row">
+        <input type="text" id="custom-milestone-input" placeholder="e.g. Completed a 30-day reading challenge">
+        <button onclick="addCustomMilestone()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS SCREEN -->
+  <div id="screen-skills" class="screen">
+    <p class="section-title">Digital skills queue</p>
+    <div class="card" id="digital-queue-card"></div>
+    <p class="section-title">Language queue</p>
+    <div class="card" id="lang-queue-card"></div>
+    <p class="section-title">Skill levels</p>
+    <div class="card" id="skill-levels-card"></div>
+    <p class="section-title">Add custom skill</p>
+    <div class="card">
+      <div class="add-row">
+        <input type="text" id="custom-skill-input" placeholder="Skill name">
+        <button onclick="addCustomSkill()">Add</button>
+      </div>
+    </div>
+    <p class="section-title">Queue change history</p>
+    <div class="card" id="queue-history-card"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav id="nav">
+  <button class="nav-tab active" onclick="switchTab('today')" id="tab-today">
+    <div class="nav-icon nav-icon-bg" id="icon-today">☀️</div>
+    <span>Today</span>
+  </button>
+  <button class="nav-tab" onclick="switchTab('week')" id="tab-week">
+    <div class="nav-icon" id="icon-week">📊</div>
+    <span>Week</span>
+  </button>
+  <button class="nav-tab" onclick="switchTab('progress')" id="tab-progress">
+    <div class="nav-icon" id="icon-progress">🏆</div>
+    <span>Progress</span>
+  </button>
+  <button class="nav-tab" onclick="switchTab('skills')" id="tab-skills">
+    <div class="nav-icon" id="icon-skills">🎯</div>
+    <span>Skills</span>
+  </button>
+</nav>
+
+<!-- CONFIRMATION MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal-sheet">
+    <div class="modal-handle"></div>
+    <p class="modal-title" id="modal-title">Mark as complete?</p>
+    <p class="modal-body" id="modal-body">This will unlock the next item in your queue.</p>
+    <div class="modal-current" id="modal-current"></div>
+    <div class="modal-next" id="modal-next"></div>
+    <div class="modal-btn-row">
+      <button class="modal-confirm" id="modal-confirm-btn" onclick="modalConfirm()">Yes, mark as complete</button>
+      <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+
+<script>
+/* ===== DATA DEFAULTS ===== */
+const DEFAULT_STATE = {
+  streak: 0,
+  longestStreak: 0,
+  lastActiveDate: null,
+  totalActiveDays: 0,
+  startDate: new Date().toISOString().split('T')[0],
+
+  // Digital skills queue index (0=active)
+  digitalQueueIndex: 0,
+  digitalQueue: ['Video Editing','Web Design','Motion Graphics','Data Analysis','Data Science'],
+  customSkills: [],
+
+  // Language queue index
+  langQueueIndex: 0,
+  langQueue: ['Chinese','Hebrew','Kiswahili','French'],
+
+  // Milestones
+  milestones: [
+    { label: 'Videos edited', count: 0 },
+    { label: 'Public speaking sessions', count: 0 },
+    { label: 'Books read', count: 0 },
+    { label: 'English practice sessions', count: 0 },
+    { label: 'Creative pieces completed', count: 0 },
+  ],
+  customMilestones: [],
+
+  // Queue change history: array of { type, queue, from, to, fromIdx, toIdx, ts, action }
+  queueHistory: [],
+
+  // Per-day logs: { 'YYYY-MM-DD': { checks: {id: bool}, mins: {id: num}, notes: {id: str}, creative: [str] } }
+  logs: {},
+
+  // Weekly reflections: { 'YYYY-WW': str }
+  reflections: {},
+};
+
+/* ===== CATEGORY DEFINITIONS ===== */
+const CATEGORIES = [
+  {
+    id: 'foundation',
+    label: 'Core Foundation',
+    color: '#7A9E87',
+    items: [
+      { id: 'pharmacy', label: 'Pharmacy studies' },
+      { id: 'english_written', label: 'English — written' },
+      { id: 'english_spoken', label: 'English — spoken' },
+      { id: 'medical_research', label: 'Medical research' },
+      { id: 'reading', label: 'Reading (Christian / financial / branding)' },
+    ]
+  },
+  {
+    id: 'communication',
+    label: 'Communication',
+    color: '#6A9EC0',
+    items: [
+      { id: 'public_speaking', label: 'Public speaking' },
+      // Language is dynamic — rendered separately
+    ],
+    haslang: true,
+  },
+  {
+    id: 'digital',
+    label: 'Digital Skills',
+    color: '#D4914A',
+    items: [],
+    hasQueue: true,
+  },
+  {
+    id: 'creative',
+    label: 'Creative Expression',
+    color: '#C47A7A',
+    isCreative: true,
+    items: [],
+  },
+  {
+    id: 'vocational',
+    label: 'Vocational & Long-Term',
+    color: '#9E8FC4',
+    items: [
+      { id: 'tailoring', label: 'Tailoring' },
+      { id: 'org_building', label: 'Organization building' },
+    ]
+  },
+];
+
+const CREATIVE_OPTIONS = [
+  { id: 'writing', label: 'Writing', icon: '✍️' },
+  { id: 'music', label: 'Music', icon: '🎵' },
+  { id: 'drawing', label: 'Drawing', icon: '🎨' },
+  { id: 'dance', label: 'Dance', icon: '💃' },
+  { id: 'poetry', label: 'Poetry', icon: '📜' },
+];
+
+const MOTIVATIONS = [
+  "You are building momentum, one day at a time.",
+  "Consistency beats perfection. You showed up.",
+  "Identity is built in the small, daily moments.",
+  "Every practice session rewires your brain. Keep going.",
+  "The person you're becoming is worth this effort.",
+  "Progress is invisible until it isn't. Trust the process.",
+  "You are not behind. You are exactly where the work is.",
+];
+
+/* ===== STATE ===== */
+let state = {};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('hilrose_state');
+    state = saved ? { ...DEFAULT_STATE, ...JSON.parse(saved) } : { ...DEFAULT_STATE };
+  } catch(e) {
+    state = { ...DEFAULT_STATE };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('hilrose_state', JSON.stringify(state));
+  } catch(e) {}
+}
+
+function todayKey() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function weekKey() {
+  const d = new Date();
+  const jan1 = new Date(d.getFullYear(), 0, 1);
+  const week = Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+  return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`;
+}
+
+function getLog(dateKey) {
+  if (!state.logs[dateKey]) {
+    state.logs[dateKey] = { checks: {}, mins: {}, notes: {}, creative: [] };
+  }
+  return state.logs[dateKey];
+}
+
+/* ===== STREAK LOGIC ===== */
+function updateStreak() {
+  const today = todayKey();
+  const log = getLog(today);
+  const hasAnyCheck = Object.values(log.checks).some(v => v);
+  const hasCreative = log.creative && log.creative.length > 0;
+  const isActive = hasAnyCheck || hasCreative;
+
+  if (isActive) {
+    if (state.lastActiveDate !== today) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yKey = yesterday.toISOString().split('T')[0];
+      if (state.lastActiveDate === yKey || state.lastActiveDate === null) {
+        state.streak = (state.streak || 0) + 1;
+      } else if (state.lastActiveDate !== today) {
+        state.streak = 1;
+      }
+      state.lastActiveDate = today;
+      if (state.streak > state.longestStreak) state.longestStreak = state.streak;
+      state.totalActiveDays = (state.totalActiveDays || 0) + 1;
+    }
+  }
+}
+
+/* ===== TAB SWITCHING ===== */
+let currentTab = 'today';
+
+function switchTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-icon').forEach(i => i.classList.remove('nav-icon-bg'));
+
+  document.getElementById('screen-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  const icon = document.getElementById('icon-' + tab);
+  icon.classList.add('nav-icon-bg');
+  currentTab = tab;
+
+  if (tab === 'week') renderWeek();
+  if (tab === 'progress') renderProgress();
+  if (tab === 'skills') renderSkills();
+}
+
+/* ===== TODAY SCREEN ===== */
+function renderToday() {
+  // Date heading
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('today-heading').textContent = days[now.getDay()];
+  document.getElementById('today-subheading').textContent =
+    `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+  // Streak
+  document.getElementById('streak-count').textContent = state.streak || 0;
+
+  // Motivation
+  const log = getLog(todayKey());
+  const totalChecked = Object.values(log.checks).filter(Boolean).length;
+  const motIdx = now.getDay() % MOTIVATIONS.length;
+  document.getElementById('motivation-area').innerHTML = `
+    <div class="motivation-banner">
+      <p><strong>${totalChecked > 0 ? '✓ You showed up today.' : 'Good to see you.'}</strong> ${MOTIVATIONS[motIdx]}</p>
+    </div>
+  `;
+
+  // Reminders
+  renderReminders();
+
+  // Categories
+  const container = document.getElementById('today-categories');
+  container.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    container.appendChild(buildCategoryCard(cat));
+  });
+}
+
+function renderReminders() {
+  const area = document.getElementById('reminders-area');
+  const log = getLog(todayKey());
+  const reminders = [];
+
+  // Check unchecked foundation items
+  if (!log.checks['english_written'] && !log.checks['english_spoken']) {
+    reminders.push("You haven't practiced English today");
+  }
+  if (!log.checks[`lang_${state.langQueue[state.langQueueIndex]}`]) {
+    reminders.push(`${state.langQueue[state.langQueueIndex]} practice pending`);
+  }
+
+  // Streak at risk?
+  const lastDate = state.lastActiveDate;
+  const today = todayKey();
+  if (lastDate && lastDate !== today && state.streak > 0) {
+    reminders.push(`🔥 Your ${state.streak}-day streak is at risk!`);
+  }
+
+  if (reminders.length === 0) {
+    area.innerHTML = '';
+    return;
+  }
+  area.innerHTML = '<div style="margin-bottom:10px">' +
+    reminders.map(r => `<span class="reminder-chip">⏰ ${r}</span>`).join('') +
+    '</div>';
+}
+
+function buildCategoryCard(cat) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.padding = '14px 16px';
+
+  const isOpen = sessionStorage.getItem('cat_open_' + cat.id) !== 'false';
+
+  // Header
+  const header = document.createElement('div');
+  header.className = 'category-header';
+  header.innerHTML = `
+    <div class="category-title-row">
+      <span class="cat-dot" style="background:${cat.color}"></span>
+      <span class="category-label">${cat.label}</span>
+    </div>
+    <span class="category-chevron ${isOpen ? 'open' : ''}" id="chev-${cat.id}">▾</span>
+  `;
+  header.onclick = () => toggleCategory(cat.id);
+  card.appendChild(header);
+
+  // Body
+  const body = document.createElement('div');
+  body.className = 'category-body' + (isOpen ? '' : ' collapsed');
+  body.id = 'catbody-' + cat.id;
+
+  if (cat.isCreative) {
+    body.appendChild(buildCreativeSection());
+  } else {
+    // Regular items
+    let items = [...cat.items];
+
+    // Language queue item
+    if (cat.haslang) {
+      const activeLang = state.langQueue[state.langQueueIndex];
+      items.push({ id: `lang_${activeLang}`, label: `Language: ${activeLang}` });
+    }
+
+    // Digital queue item
+    if (cat.hasQueue) {
+      const activeSkill = state.digitalQueue[state.digitalQueueIndex];
+      const customSkills = state.customSkills || [];
+      items = [{ id: `digital_${activeSkill}`, label: activeSkill }, ...customSkills.map(s => ({ id: `custom_${s}`, label: s }))];
+    }
+
+    items.forEach(item => {
+      body.appendChild(buildCheckItem(item, cat));
+    });
+
+    // Establish buttons for queues
+    if (cat.hasQueue) {
+      const btnRow = document.createElement('div');
+      btnRow.className = 'queue-action-row';
+      const advBtn = document.createElement('button');
+      advBtn.className = 'queue-advance-btn';
+      advBtn.textContent = 'Mark Skill as Established';
+      advBtn.disabled = state.digitalQueueIndex >= state.digitalQueue.length - 1;
+      advBtn.onclick = () => advanceDigitalQueue();
+      const undoBtn = document.createElement('button');
+      undoBtn.className = 'queue-undo-btn';
+      undoBtn.textContent = '↩ Undo';
+      undoBtn.disabled = state.digitalQueueIndex <= 0;
+      undoBtn.onclick = () => undoDigitalQueue();
+      btnRow.appendChild(advBtn);
+      btnRow.appendChild(undoBtn);
+      body.appendChild(btnRow);
+    }
+    if (cat.haslang) {
+      const btnRow = document.createElement('div');
+      btnRow.className = 'queue-action-row';
+      const advBtn = document.createElement('button');
+      advBtn.className = 'queue-advance-btn';
+      advBtn.style.background = 'var(--sky)';
+      advBtn.textContent = 'Mark Language as Completed';
+      advBtn.disabled = state.langQueueIndex >= state.langQueue.length - 1;
+      advBtn.onclick = () => advanceLangQueue();
+      const undoBtn = document.createElement('button');
+      undoBtn.className = 'queue-undo-btn';
+      undoBtn.textContent = '↩ Undo';
+      undoBtn.disabled = state.langQueueIndex <= 0;
+      undoBtn.onclick = () => undoLangQueue();
+      btnRow.appendChild(advBtn);
+      btnRow.appendChild(undoBtn);
+      body.appendChild(btnRow);
+    }
+  }
+
+  card.appendChild(body);
+  return card;
+}
+
+function buildCheckItem(item, cat) {
+  const log = getLog(todayKey());
+  const isChecked = !!log.checks[item.id];
+  const wrap = document.createElement('div');
+
+  wrap.innerHTML = `
+    <div class="check-item" onclick="toggleCheck('${item.id}')">
+      <div class="check-box ${isChecked ? 'checked' : ''}" id="box-${item.id}"></div>
+      <span class="check-label ${isChecked ? 'done' : ''}" id="lbl-${item.id}">${item.label}</span>
+      ${log.mins[item.id] ? `<span class="check-mins">${log.mins[item.id]}m</span>` : ''}
+    </div>
+    <div class="mins-row" id="details-${item.id}" style="${isChecked ? '' : 'display:none'}">
+      <input type="number" placeholder="0" min="0" max="999"
+        value="${log.mins[item.id] || ''}"
+        onchange="saveMins('${item.id}', this.value)"
+        onclick="event.stopPropagation()"
+      >
+      <label>minutes</label>
+    </div>
+    <div class="notes-row" id="notes-${item.id}" style="${isChecked ? '' : 'display:none'}">
+      <textarea placeholder="Notes (optional)…" oninput="saveNote('${item.id}', this.value)" onclick="event.stopPropagation()">${log.notes[item.id] || ''}</textarea>
+    </div>
+  `;
+  return wrap;
+}
+
+function buildCreativeSection() {
+  const log = getLog(todayKey());
+  const selected = log.creative || [];
+  const div = document.createElement('div');
+  div.innerHTML = `<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">What did you create today?</p>`;
+  const grid = document.createElement('div');
+  grid.className = 'creative-grid';
+  CREATIVE_OPTIONS.forEach(opt => {
+    const tile = document.createElement('button');
+    tile.className = 'creative-tile' + (selected.includes(opt.id) ? ' selected' : '');
+    tile.innerHTML = `<span class="tile-icon">${opt.icon}</span>${opt.label}`;
+    tile.onclick = () => toggleCreative(opt.id);
+    grid.appendChild(tile);
+  });
+  div.appendChild(grid);
+  return div;
+}
+
+function toggleCategory(id) {
+  const body = document.getElementById('catbody-' + id);
+  const chev = document.getElementById('chev-' + id);
+  const isOpen = !body.classList.contains('collapsed');
+  body.classList.toggle('collapsed', isOpen);
+  chev.classList.toggle('open', !isOpen);
+  sessionStorage.setItem('cat_open_' + id, !isOpen ? 'true' : 'false');
+}
+
+function toggleCheck(itemId) {
+  const log = getLog(todayKey());
+  log.checks[itemId] = !log.checks[itemId];
+  const box = document.getElementById('box-' + itemId);
+  const lbl = document.getElementById('lbl-' + itemId);
+  const details = document.getElementById('details-' + itemId);
+  const notes = document.getElementById('notes-' + itemId);
+
+  if (box) box.className = 'check-box' + (log.checks[itemId] ? ' checked' : '');
+  if (lbl) lbl.className = 'check-label' + (log.checks[itemId] ? ' done' : '');
+  if (details) details.style.display = log.checks[itemId] ? '' : 'none';
+  if (notes) notes.style.display = log.checks[itemId] ? '' : 'none';
+
+  updateStreak();
+  saveState();
+  document.getElementById('streak-count').textContent = state.streak || 0;
+  renderReminders();
+}
+
+function saveMins(itemId, val) {
+  const log = getLog(todayKey());
+  log.mins[itemId] = parseInt(val) || 0;
+  saveState();
+}
+
+function saveNote(itemId, val) {
+  const log = getLog(todayKey());
+  log.notes[itemId] = val;
+  saveState();
+}
+
+function toggleCreative(optId) {
+  const log = getLog(todayKey());
+  if (!log.creative) log.creative = [];
+  const idx = log.creative.indexOf(optId);
+  if (idx >= 0) log.creative.splice(idx, 1);
+  else log.creative.push(optId);
+
+  updateStreak();
+  saveState();
+  document.getElementById('streak-count').textContent = state.streak || 0;
+
+  // Re-render creative grid
+  const cat = CATEGORIES.find(c => c.isCreative);
+  const body = document.getElementById('catbody-' + cat.id);
+  if (body) {
+    const grid = body.querySelector('.creative-grid');
+    if (grid) {
+      grid.parentNode.replaceChild(buildCreativeSection(), grid.parentNode.firstChild.nextSibling || grid);
+    }
+    // Simpler: rebuild the creative section
+    body.innerHTML = '';
+    body.appendChild(buildCreativeSection());
+  }
+}
+
+/* ===== MODAL ===== */
+let pendingModalAction = null;
+
+function openModal(title, body, currentLabel, nextLabel, confirmLabel, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent = body;
+  document.getElementById('modal-current').textContent = currentLabel;
+  document.getElementById('modal-next').textContent = nextLabel;
+  document.getElementById('modal-confirm-btn').textContent = confirmLabel;
+  pendingModalAction = onConfirm;
+  document.getElementById('modal-overlay').classList.add('visible');
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal-overlay')) return;
+  document.getElementById('modal-overlay').classList.remove('visible');
+  pendingModalAction = null;
+}
+
+function modalConfirm() {
+  document.getElementById('modal-overlay').classList.remove('visible');
+  if (pendingModalAction) pendingModalAction();
+  pendingModalAction = null;
+}
+
+/* ===== QUEUE HISTORY HELPER ===== */
+function logQueueChange(queue, from, to, fromIdx, toIdx, action) {
+  if (!state.queueHistory) state.queueHistory = [];
+  state.queueHistory.unshift({
+    queue,        // 'digital' | 'language'
+    from,         // skill/lang name before
+    to,           // skill/lang name after (or null if last)
+    fromIdx,
+    toIdx,
+    action,       // 'advance' | 'undo'
+    ts: new Date().toISOString()
+  });
+  // Keep last 50 entries
+  if (state.queueHistory.length > 50) state.queueHistory.length = 50;
+}
+
+function formatHistoryTime(isoStr) {
+  const d = new Date(isoStr);
+  const now = new Date();
+  const diffMs = now - d;
+  const diffDays = Math.floor(diffMs / 86400000);
+  if (diffDays === 0) {
+    return 'Today ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } else if (diffDays === 1) {
+    return 'Yesterday ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+/* ===== QUEUE ADVANCEMENT ===== */
+function advanceDigitalQueue() {
+  if (state.digitalQueueIndex >= state.digitalQueue.length - 1) {
+    showToast('You have completed the entire Digital Skills queue! Amazing.');
+    return;
+  }
+  const current = state.digitalQueue[state.digitalQueueIndex];
+  const next = state.digitalQueue[state.digitalQueueIndex + 1];
+  openModal(
+    'Mark skill as established?',
+    'This will mark the current skill as complete and unlock the next one. You can undo this if needed.',
+    '✓  ' + current,
+    'Next up: ' + next,
+    'Yes, establish "' + current + '"',
+    () => {
+      const fromIdx = state.digitalQueueIndex;
+      state.digitalQueueIndex++;
+      logQueueChange('digital', current, next, fromIdx, state.digitalQueueIndex, 'advance');
+      saveState();
+      showToast(`"${current}" established! Now active: ${next}`);
+      renderToday();
+      if (currentTab === 'skills') renderSkills();
+    }
+  );
+}
+
+function undoDigitalQueue() {
+  if (state.digitalQueueIndex <= 0) {
+    showToast('Nothing to undo — this is the first skill.');
+    return;
+  }
+  const current = state.digitalQueue[state.digitalQueueIndex];
+  const prev = state.digitalQueue[state.digitalQueueIndex - 1];
+  openModal(
+    'Undo last advance?',
+    'This will revert to the previous skill and mark the current one as not yet established.',
+    '↩  Revert to: ' + prev,
+    'Current active will go back to: In progress',
+    'Yes, undo advance',
+    () => {
+      const fromIdx = state.digitalQueueIndex;
+      state.digitalQueueIndex--;
+      logQueueChange('digital', current, prev, fromIdx, state.digitalQueueIndex, 'undo');
+      saveState();
+      showToast(`Reverted to "${prev}". "${current}" is back in queue.`);
+      renderToday();
+      if (currentTab === 'skills') renderSkills();
+    }
+  );
+}
+
+function advanceLangQueue() {
+  if (state.langQueueIndex >= state.langQueue.length - 1) {
+    showToast('You have completed all languages in your queue!');
+    return;
+  }
+  const current = state.langQueue[state.langQueueIndex];
+  const next = state.langQueue[state.langQueueIndex + 1];
+  openModal(
+    'Mark language as completed?',
+    'This marks your current language as completed and unlocks the next one in your queue.',
+    '✓  ' + current,
+    'Next up: ' + next,
+    'Yes, complete ' + current,
+    () => {
+      const fromIdx = state.langQueueIndex;
+      state.langQueueIndex++;
+      logQueueChange('language', current, next, fromIdx, state.langQueueIndex, 'advance');
+      saveState();
+      showToast(`${current} completed! Next up: ${next}`);
+      renderToday();
+      if (currentTab === 'skills') renderSkills();
+    }
+  );
+}
+
+function undoLangQueue() {
+  if (state.langQueueIndex <= 0) {
+    showToast('Nothing to undo — this is the first language.');
+    return;
+  }
+  const current = state.langQueue[state.langQueueIndex];
+  const prev = state.langQueue[state.langQueueIndex - 1];
+  openModal(
+    'Undo language completion?',
+    'This will revert to the previous language and mark the current one as not yet completed.',
+    '↩  Revert to: ' + prev,
+    current + ' will go back to: In progress',
+    'Yes, undo completion',
+    () => {
+      const fromIdx = state.langQueueIndex;
+      state.langQueueIndex--;
+      logQueueChange('language', current, prev, fromIdx, state.langQueueIndex, 'undo');
+      saveState();
+      showToast(`Reverted to ${prev}. ${current} is back in queue.`);
+      renderToday();
+      if (currentTab === 'skills') renderSkills();
+    }
+  );
+}
+
+/* ===== WEEK SCREEN ===== */
+function renderWeek() {
+  // Last 7 days
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    days.push(d);
+  }
+  const dayLetters = ['S','M','T','W','T','F','S'];
+  const todayKey_ = todayKey();
+
+  // Week grid
+  const gridWrap = document.getElementById('week-grid-wrap');
+  gridWrap.innerHTML = '<div class="week-grid">' +
+    days.map(d => {
+      const key = d.toISOString().split('T')[0];
+      const log = state.logs[key];
+      const isToday = key === todayKey_;
+      const totalItems = getAllCheckItemIds().length;
+      const checkedCount = log ? Object.values(log.checks).filter(Boolean).length : 0;
+      const hasCreative = log && log.creative && log.creative.length > 0;
+      const isActive = checkedCount > 0 || hasCreative;
+      const isPartial = isActive && checkedCount < totalItems / 2;
+      let dotClass = 'day-dot';
+      if (isActive && !isPartial) dotClass += ' active';
+      else if (isPartial) dotClass += ' partial';
+      if (isToday) dotClass += ' today';
+      return `<div class="day-dot-wrap">
+        <span class="day-letter">${dayLetters[d.getDay()]}</span>
+        <div class="${dotClass}">${d.getDate()}</div>
+      </div>`;
+    }).join('') +
+  '</div>';
+
+  // Consistency per category
+  const breakdown = document.getElementById('week-breakdown');
+  const colors = ['sage', 'sky', 'amber', 'rose', 'sky'];
+  let bestCat = '', bestScore = -1, worstCat = '', worstScore = 101;
+
+  breakdown.innerHTML = CATEGORIES.map((cat, ci) => {
+    let score = calcCategoryConsistency(cat, days);
+    if (score > bestScore) { bestScore = score; bestCat = cat.label; }
+    if (score < worstScore) { worstScore = score; worstCat = cat.label; }
+    const color = ci === 0 ? 'sage' : ci === 1 ? 'sky' : ci === 2 ? 'amber' : ci === 3 ? 'rose' : 'sky';
+    return `<div class="stat-row">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:13px;color:var(--text-secondary)">${cat.label}</span>
+          <span style="font-size:13px;font-weight:500">${score}%</span>
+        </div>
+        <div class="prog-bar-wrap"><div class="prog-bar-fill ${color}" style="width:${score}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Consistency score
+  const logs7 = days.map(d => state.logs[d.toISOString().split('T')[0]]);
+  const activeDays = logs7.filter(l => l && (Object.values(l.checks).some(Boolean) || (l.creative && l.creative.length > 0))).length;
+  const score = Math.round((activeDays / 7) * 100);
+  document.getElementById('score-num').textContent = score + '%';
+  document.getElementById('score-circle').style.setProperty('--deg', (score / 100 * 360) + 'deg');
+
+  // Summary
+  const summary = document.getElementById('week-summary');
+  summary.innerHTML = `
+    <div class="summary-highlight summary-best">🌿 You focused most on: <strong>${bestCat}</strong> (${bestScore}% consistency)</div>
+    ${worstScore < 50 ? `<div class="summary-highlight summary-neglect">↩ You could give more to: <strong>${worstCat}</strong> (${worstScore}% this week)</div>` : ''}
+    <div class="card" style="margin-bottom:12px">
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.6">
+        You showed up <strong>${activeDays} out of 7 days</strong> this week.
+        ${activeDays >= 5 ? 'Exceptional discipline.' : activeDays >= 3 ? 'Good momentum. Keep building.' : 'The week is not over. Start now.'}
+      </p>
+    </div>
+  `;
+
+  // Reflection
+  const refKey = weekKey();
+  const box = document.getElementById('reflection-box');
+  box.value = state.reflections[refKey] || '';
+}
+
+function calcCategoryConsistency(cat, days) {
+  if (cat.isCreative) {
+    const active = days.filter(d => {
+      const log = state.logs[d.toISOString().split('T')[0]];
+      return log && log.creative && log.creative.length > 0;
+    }).length;
+    return Math.round((active / 7) * 100);
+  }
+  let itemIds = cat.items.map(i => i.id);
+  if (cat.haslang) itemIds.push(`lang_${state.langQueue[state.langQueueIndex]}`);
+  if (cat.hasQueue) itemIds.push(`digital_${state.digitalQueue[state.digitalQueueIndex]}`);
+  if (itemIds.length === 0) return 0;
+
+  const active = days.filter(d => {
+    const log = state.logs[d.toISOString().split('T')[0]];
+    if (!log) return false;
+    return itemIds.some(id => log.checks[id]);
+  }).length;
+  return Math.round((active / 7) * 100);
+}
+
+function getAllCheckItemIds() {
+  let ids = [];
+  CATEGORIES.forEach(cat => {
+    if (!cat.isCreative) {
+      ids = ids.concat(cat.items.map(i => i.id));
+      if (cat.haslang) ids.push(`lang_${state.langQueue[state.langQueueIndex]}`);
+      if (cat.hasQueue) ids.push(`digital_${state.digitalQueue[state.digitalQueueIndex]}`);
+    }
+  });
+  return ids;
+}
+
+function saveReflection() {
+  const key = weekKey();
+  state.reflections[key] = document.getElementById('reflection-box').value;
+  saveState();
+  showToast('Reflection saved.');
+}
+
+/* ===== PROGRESS SCREEN ===== */
+function renderProgress() {
+  // Stats
+  document.getElementById('prog-streak').textContent = (state.streak || 0) + ' days';
+  document.getElementById('prog-best').textContent = (state.longestStreak || 0) + ' days';
+  document.getElementById('prog-total').textContent = state.totalActiveDays || 0;
+
+  const startD = new Date(state.startDate);
+  const diffDays = Math.max(1, Math.round((new Date() - startD) / 86400000));
+  const consistency = Math.round(((state.totalActiveDays || 0) / diffDays) * 100);
+  document.getElementById('prog-consistency').textContent = consistency + '%';
+
+  // Milestones
+  const mCard = document.getElementById('milestones-card');
+  const allMilestones = [...state.milestones, ...(state.customMilestones || [])];
+  mCard.innerHTML = allMilestones.map((m, idx) => `
+    <div class="milestone-item">
+      <div class="milestone-count">${m.count}</div>
+      <span class="milestone-text">${m.label}</span>
+      <button class="milestone-plus" onclick="incrementMilestone(${idx})">+</button>
+    </div>
+  `).join('');
+}
+
+function incrementMilestone(idx) {
+  const allM = [...state.milestones, ...(state.customMilestones || [])];
+  if (idx < state.milestones.length) {
+    state.milestones[idx].count++;
+  } else {
+    state.customMilestones[idx - state.milestones.length].count++;
+  }
+  saveState();
+  renderProgress();
+  showToast('Milestone updated! Keep going.');
+}
+
+function addCustomMilestone() {
+  const input = document.getElementById('custom-milestone-input');
+  const val = input.value.trim();
+  if (!val) return;
+  if (!state.customMilestones) state.customMilestones = [];
+  state.customMilestones.push({ label: val, count: 0 });
+  input.value = '';
+  saveState();
+  renderProgress();
+  showToast('Milestone added!');
+}
+
+/* ===== SKILLS SCREEN ===== */
+function renderSkills() {
+  // Digital queue
+  const dCard = document.getElementById('digital-queue-card');
+  const isDigitalLast = state.digitalQueueIndex >= state.digitalQueue.length - 1;
+  dCard.innerHTML = '<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">One skill active at a time. Tap the queue item to manage.</p>' +
+    '<div class="queue-list">' +
+    state.digitalQueue.map((skill, i) => {
+      const isActive = i === state.digitalQueueIndex;
+      const isDone = i < state.digitalQueueIndex;
+      return `<div class="queue-row ${isActive ? 'active-row' : ''}">
+        <span class="queue-pos">${i + 1}</span>
+        <span class="queue-name">${skill}</span>
+        <span class="queue-badge ${isDone ? 'queue-done' : isActive ? 'queue-active' : 'queue-locked'}">
+          ${isDone ? '✓ Done' : isActive ? 'Active' : '🔒'}
+        </span>
+      </div>`;
+    }).join('') +
+    '</div>';
+
+  // Digital action row
+  const dRow = document.createElement('div');
+  dRow.className = 'queue-action-row';
+  dRow.style.marginTop = '14px';
+  dRow.innerHTML = `
+    <button class="queue-advance-btn" onclick="advanceDigitalQueue()" ${isDigitalLast ? 'disabled' : ''}>
+      Mark as Established
+    </button>
+    <button class="queue-undo-btn" onclick="undoDigitalQueue()" ${state.digitalQueueIndex <= 0 ? 'disabled' : ''}>
+      ↩ Undo
+    </button>
+  `;
+  dCard.appendChild(dRow);
+
+  // Language queue
+  const lCard = document.getElementById('lang-queue-card');
+  const isLangLast = state.langQueueIndex >= state.langQueue.length - 1;
+  lCard.innerHTML = '<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">Master one language at a time.</p>' +
+    '<div class="queue-list">' +
+    state.langQueue.map((lang, i) => {
+      const isActive = i === state.langQueueIndex;
+      const isDone = i < state.langQueueIndex;
+      return `<div class="queue-row ${isActive ? 'active-row' : ''}">
+        <span class="queue-pos">${i + 1}</span>
+        <span class="queue-name">${lang}</span>
+        <span class="queue-badge ${isDone ? 'queue-done' : isActive ? 'queue-active' : 'queue-locked'}">
+          ${isDone ? '✓ Done' : isActive ? 'Active' : '🔒'}
+        </span>
+      </div>`;
+    }).join('') +
+    '</div>';
+
+  const lRow = document.createElement('div');
+  lRow.className = 'queue-action-row';
+  lRow.style.marginTop = '14px';
+  lRow.innerHTML = `
+    <button class="queue-advance-btn" style="background:var(--sky)" onclick="advanceLangQueue()" ${isLangLast ? 'disabled' : ''}>
+      Mark as Completed
+    </button>
+    <button class="queue-undo-btn" onclick="undoLangQueue()" ${state.langQueueIndex <= 0 ? 'disabled' : ''}>
+      ↩ Undo
+    </button>
+  `;
+  lCard.appendChild(lRow);
+
+  // Skill levels
+  const slCard = document.getElementById('skill-levels-card');
+  const levelData = [
+    { label: `${state.digitalQueue[state.digitalQueueIndex]} (Digital)`, level: state.digitalQueueIndex === 0 ? 'beginner' : state.digitalQueueIndex <= 2 ? 'intermediate' : 'advanced' },
+    { label: `${state.langQueue[state.langQueueIndex]} (Language)`, level: state.langQueueIndex === 0 ? 'beginner' : state.langQueueIndex <= 2 ? 'intermediate' : 'advanced' },
+    { label: 'Public Speaking', level: 'beginner' },
+    { label: 'Pharmacy Studies', level: 'intermediate' },
+    { label: 'Tailoring', level: 'beginner' },
+  ];
+  slCard.innerHTML = levelData.map(item => `
+    <div class="skill-level-row">
+      <span class="level-label">${item.label}</span>
+      <span class="level-badge level-${item.level}">${item.level.charAt(0).toUpperCase() + item.level.slice(1)}</span>
+    </div>
+  `).join('');
+
+  // Queue history
+  const histCard = document.getElementById('queue-history-card');
+  const history = state.queueHistory || [];
+  if (history.length === 0) {
+    histCard.innerHTML = '<p class="history-empty">No queue changes yet. History will appear here when you advance or undo.</p>';
+  } else {
+    histCard.innerHTML = history.map(h => {
+      const isAdvance = h.action === 'advance';
+      const qLabel = h.queue === 'digital' ? 'Digital Skills' : 'Languages';
+      const actionText = isAdvance
+        ? `Established <strong>${h.from}</strong> → unlocked <strong>${h.to || 'final skill'}</strong>`
+        : `Reverted from <strong>${h.from}</strong> → back to <strong>${h.to}</strong>`;
+      return `<div class="history-item">
+        <div class="history-dot ${isAdvance ? 'advance' : 'undo'}"></div>
+        <div class="history-content">
+          <div class="history-label">${qLabel}: ${actionText}</div>
+          <div class="history-time">${formatHistoryTime(h.ts)}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function addCustomSkill() {
+  const input = document.getElementById('custom-skill-input');
+  const val = input.value.trim();
+  if (!val) return;
+  if (!state.customSkills) state.customSkills = [];
+  state.customSkills.push(val);
+  input.value = '';
+  saveState();
+  renderToday();
+  renderSkills();
+  showToast(`"${val}" added to Digital Skills.`);
+}
+
+/* ===== TOAST ===== */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+/* ===== INIT ===== */
+function init() {
+  loadState();
+
+  // Reset streak if no activity yesterday or before
+  const today = todayKey();
+  if (state.lastActiveDate && state.lastActiveDate !== today) {
+    const last = new Date(state.lastActiveDate);
+    const now = new Date();
+    const diffMs = now - last;
+    const diffDays = diffMs / 86400000;
+    if (diffDays >= 2) {
+      // More than 1 day gap — streak reset
+      state.streak = 0;
+      saveState();
+    }
+  }
+
+  renderToday();
+}
+
+init();
+</script>
+
+<!-- ===== PWA: Service Worker + Install Prompt ===== -->
+<script>
+  // Register inline service worker via blob URL
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+const CACHE_NAME = 'hilrose-v1';
+const ASSETS = [location.href];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+self.addEventListener('fetch', event => {
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+});
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    });
+  }
+
+  // Install prompt banner
+  let deferredPrompt = null;
+  const installBanner = document.createElement('div');
+  installBanner.id = 'install-banner';
+  installBanner.style.cssText = `
+    display:none; position:fixed; bottom:calc(var(--nav-h) + 12px); left:16px; right:16px;
+    background:linear-gradient(135deg,#22C55E,#16A34A); color:white; border-radius:14px;
+    padding:12px 16px; z-index:200;
+    flex-direction:row; align-items:center; justify-content:space-between;
+    box-shadow:0 4px 20px rgba(22,163,74,0.35); gap:12px;
+    font-family:-apple-system,'Helvetica Neue',sans-serif;
+  `;
+  installBanner.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <span style="font-size:24px;flex-shrink:0">🌿</span>
+      <div style="min-width:0">
+        <div style="font-size:14px;font-weight:500;white-space:nowrap">Install Hilrose</div>
+        <div style="font-size:12px;opacity:0.8;white-space:nowrap">Add to your home screen</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button id="install-dismiss" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:white;font-size:13px;cursor:pointer">Not now</button>
+      <button id="install-btn" style="padding:8px 14px;border-radius:8px;background:white;color:#16A34A;font-weight:500;font-size:13px;border:none;cursor:pointer">Install</button>
+    </div>
+  `;
+  document.body.appendChild(installBanner);
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBanner.style.display = 'flex';
+  });
+
+  document.getElementById('install-btn').addEventListener('click', async () => {
+    installBanner.style.display = 'none';
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+  });
+
+  document.getElementById('install-dismiss').addEventListener('click', () => {
+    installBanner.style.display = 'none';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBanner.style.display = 'none';
+    deferredPrompt = null;
+  });
+</script>
+</body>
+</html>
